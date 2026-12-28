@@ -64,7 +64,11 @@ jobs:
               se puede seguir), baja (cosmético o menor).
             - accesibilidad: true solo si afecta a personas con discapacidad.
 
-            diagnostico: markdown en español, conciso, con estas secciones:
+            diagnostico: se publica como comentario en el issue, así que debe
+            estar en GitHub Flavored Markdown válido para que GitHub lo
+            renderice bien: saltos de línea reales, listas con "-" o "1.",
+            código y nombres de archivo entre backticks. No envuelvas todo el
+            texto en un bloque de código. En español, conciso, con estas secciones:
             ### Resumen
             ### Causa probable (o "Situación actual" si no es un bug)
             ### Código involucrado (archivo:línea y función)
