@@ -45,15 +45,44 @@
       </aside>
     </div>
 
+    <div id="start-screen" class="overlay hidden">
+      <div class="overlay-box">
+        <p class="start-title">TETRIS</p>
+        <div class="records">
+          <p class="records-heading">RÉCORDS</p>
+          <ol class="records-list"></ol>
+          <p class="records-empty">Aún no hay récords</p>
+          <p class="records-stats">Mejor combo: <span class="records-combo">0</span> · Líneas máximas: <span class="records-max-lines">0</span></p>
+        </div>
+        <button type="button" class="records-reset">Borrar récords</button>
+        <button type="button" id="play-btn">Jugar</button>
+      </div>
+    </div>
+
     <div id="overlay" class="overlay hidden">
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="gameover-records" class="hidden">
+          <p id="record-notice" class="hidden">¡Tu puntuación entra en el top 5!</p>
+          <form id="record-form" class="hidden">
+            <input id="record-name" type="text" maxlength="12" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div class="records">
+            <p class="records-heading">RÉCORDS</p>
+            <ol class="records-list"></ol>
+            <p class="records-empty">Aún no hay récords</p>
+            <p class="records-stats">Mejor combo: <span class="records-combo">0</span> · Líneas máximas: <span class="records-max-lines">0</span></p>
+          </div>
+          <button type="button" class="records-reset">Borrar récords</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
   </div>
 
+  <script src="records.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

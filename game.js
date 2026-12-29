@@ -137,7 +137,9 @@ function softDrop() {
 
 function lockPiece() {
   merge();
+  const linesBefore = lines;
   clearLines();
+  trackCombo(lines > linesBefore);
   spawn();
 }
 
@@ -224,6 +226,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  showGameOverRecords(score, lines);
 }
 
 function togglePause() {
@@ -252,11 +255,13 @@ function loop(ts) {
       lockPiece();
     }
   }
+  if (gameOver) return;
   draw();
   animId = requestAnimationFrame(loop);
 }
 
 function init() {
+  resetRunStats();
   board = createBoard();
   score = 0;
   lines = 0;
@@ -301,4 +306,5 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
-init();
+gameOver = true; // no se juega hasta pulsar Jugar
+showStartScreen();
