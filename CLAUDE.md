@@ -24,10 +24,10 @@ All logic is in `game.js`, a classic (non-module) script loaded at the end of `<
 - **Piece lifecycle**: `lockPiece()` → `merge()` → `clearLines()` (score, level, speed) → `spawn()` (promotes `next` to `current`; calls `endGame()` if it collides). Gravity in `loop()`, `softDrop()` and `hardDrop()` all converge on `lockPiece()`.
 - **Movement**: every move is checked with `collide(shape, x, y)` before mutating `current`. Rotation is a clockwise matrix rotation with horizontal-only kicks (0, ±1, ±2), not SRS.
 - **Loop**: `loop()` accumulates elapsed time in `dropAccum`, drops one row past `dropInterval`, then redraws everything. Pausing cancels the animation frame; resuming resets `lastTime` so paused time doesn't count. The next-piece canvas is only redrawn on `spawn()`, and the HUD only through `updateHUD()`.
-- **Overlay**: one `#overlay` element serves both pause and game over, toggled with the `hidden` class.
+- **Overlay**: `#overlay` is for game over only; pause uses `#pause-menu` (`pause-menu.js`, loaded after `game.js`), both toggled with the `hidden` class. `pause-menu.js` owns the P/Escape keys through a capture-phase `window` listener, which also keeps keys from reaching the game while the menu is open (and, for keys held on close, until their `keyup`). `gameOver === true` means no game is being played, so the menu can't open. The menu has its own controls list (`#pause-controls`), to keep in sync with the other ones.
 
 ## Coupled values
 
 - Changing `COLS`, `ROWS` or `BLOCK` requires matching `width`/`height` on `<canvas id="board">` in `index.html`.
-- Drop speed is set in two places: the initial `1000` in `init()` and the per-level formula in `clearLines()`.
+- Drop speed comes from `dropIntervalFor(level)`, used by `init()` and `clearLines()`. Level is `runStartLevel + floor(lines / 10)`; `startLevel` (picked in the pause menu) is only copied into `runStartLevel` by `init()`.
 - Controls are listed in the `keydown` handler, the panel in `index.html`, and the README table.
