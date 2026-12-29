@@ -39,7 +39,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -52,8 +52,42 @@
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
+
+    <div id="pause-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="overlay-box pause-box">
+        <p id="pause-title">PAUSA</p>
+
+        <div id="pause-main" class="pause-view">
+          <button type="button" id="resume-btn" class="pause-btn pause-btn-primary">Reanudar</button>
+          <button type="button" id="pause-restart-btn" class="pause-btn">Reiniciar</button>
+          <button type="button" id="controls-btn" class="pause-btn">Ver controles</button>
+
+          <div class="level-picker" role="group" aria-labelledby="level-picker-label">
+            <span id="level-picker-label">Nivel inicial</span>
+            <div class="level-stepper">
+              <button type="button" id="level-down-btn" class="pause-btn" aria-label="Bajar nivel inicial">−</button>
+              <output id="start-level">1</output>
+              <button type="button" id="level-up-btn" class="pause-btn" aria-label="Subir nivel inicial">+</button>
+            </div>
+            <small>Se aplica en la próxima partida</small>
+          </div>
+        </div>
+
+        <div id="pause-controls" class="pause-view hidden">
+          <ul class="pause-keys">
+            <li><span><kbd>←</kbd><kbd>→</kbd></span> mover</li>
+            <li><span><kbd>↑</kbd><kbd>X</kbd></span> rotar</li>
+            <li><span><kbd>↓</kbd></span> bajar</li>
+            <li><span><kbd>Space</kbd></span> caída</li>
+            <li><span><kbd>P</kbd><kbd>Esc</kbd></span> pausa</li>
+          </ul>
+          <button type="button" id="controls-back-btn" class="pause-btn">Volver</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="game.js"></script>
+  <script src="pause-menu.js"></script>
 </body>
 </html>

@@ -160,3 +160,125 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Menú de pausa ---- */
+#pause-menu {
+  background: var(--overlay-bg, rgba(10, 10, 20, 0.85));
+  color: var(--text, #e0e0e0);
+}
+
+.pause-box {
+  width: 220px;
+}
+
+#pause-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent, #7aa2f7);
+}
+
+.pause-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.pause-view.hidden {
+  display: none;
+}
+
+.pause-btn {
+  background: var(--surface, #1a1a25);
+  color: var(--text, #e0e0e0);
+  border: 1px solid var(--border, #3a3a5a);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.pause-btn:hover:not(:disabled) {
+  border-color: var(--accent, #7aa2f7);
+}
+
+.pause-btn:focus-visible {
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: 2px;
+}
+
+.pause-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pause-btn-primary {
+  background: var(--accent, #7aa2f7);
+  border-color: var(--accent, #7aa2f7);
+  color: var(--on-accent, #0f0f17);
+}
+
+.level-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, #3a3a5a);
+  font-size: 13px;
+}
+
+.level-stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-stepper .pause-btn {
+  width: 38px;
+  padding: 6px 0;
+}
+
+#start-level {
+  min-width: 2ch;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent, #7aa2f7);
+}
+
+.level-picker small {
+  color: var(--muted, #888);
+  font-size: 11px;
+}
+
+.pause-keys {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.pause-keys li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pause-keys span {
+  display: flex;
+  gap: 4px;
+}
+
+.pause-keys kbd {
+  background: var(--surface, #22223a);
+  border-color: var(--border, #3a3a5a);
+  color: var(--text, #aaa);
+}
