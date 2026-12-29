@@ -1,3 +1,72 @@
+/* ---- Variables de skin ---- */
+:root {
+  --bg: #0f0f17;
+  --surface: #1a1a25;
+  --border: #2a2a3a;
+  --text: #e0e0e0;
+  --muted: #888;
+  --accent: #7aa2f7;
+  --on-accent: #0f0f17;
+  --danger: #e57373;
+  --overlay-bg: rgba(10, 10, 20, 0.75);
+  --accent-hover: #9bbdff;
+  --label: #555570;
+  --kbd-bg: #22223a;
+  --kbd-border: #3a3a5a;
+  --kbd-text: #aaa;
+}
+
+:root[data-skin="neon"] {
+  --bg: #000;
+  --surface: #000;
+  --border: #1f3a5f;
+  --text: #e8f8ff;
+  --muted: #8fa6c4;
+  --accent: #00f0ff;
+  --on-accent: #000;
+  --danger: #ff2e88;
+  --overlay-bg: rgba(0, 0, 0, 0.8);
+  --accent-hover: #8af8ff;
+  --label: #6f86ad;
+  --kbd-bg: #07101c;
+  --kbd-border: #1f3a5f;
+  --kbd-text: #bfe9ff;
+}
+
+:root[data-skin="pastel"] {
+  --bg: #f4eaf6;
+  --surface: #fffafd;
+  --border: #dccbe4;
+  --text: #4a3f55;
+  --muted: #6f617c;
+  --accent: #7b5ea7;
+  --on-accent: #fff;
+  --danger: #b0455f;
+  --overlay-bg: rgba(250, 242, 250, 0.85);
+  --accent-hover: #664b91;
+  --label: #7d6f8a;
+  --kbd-bg: #f1e6f5;
+  --kbd-border: #d3bedd;
+  --kbd-text: #4a3f55;
+}
+
+:root[data-skin="pixel"] {
+  --bg: #1d2b3a;
+  --surface: #12121c;
+  --border: #7c8aa5;
+  --text: #f4f4f4;
+  --muted: #a9b4c8;
+  --accent: #ffcc27;
+  --on-accent: #1d2b3a;
+  --danger: #ff5964;
+  --overlay-bg: rgba(12, 16, 28, 0.85);
+  --accent-hover: #ffe07a;
+  --label: #8c9ab5;
+  --kbd-bg: #2a3b50;
+  --kbd-border: #7c8aa5;
+  --kbd-text: #f4f4f4;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -5,8 +74,8 @@
 }
 
 body {
-  background: #0f0f17;
-  color: #e0e0e0;
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
@@ -21,7 +90,7 @@ body {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 8px;
-  color: #7aa2f7;
+  color: var(--accent);
   text-indent: 8px; /* compensa el letter-spacing para centrar */
 }
 
@@ -37,8 +106,8 @@ body {
 
 #board {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 4px;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
 }
@@ -61,7 +130,7 @@ body {
 .label {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #555570;
+  color: var(--label);
   font-weight: 600;
 }
 
@@ -69,15 +138,91 @@ body {
   font-family: 'Courier New', Courier, monospace;
   font-size: 26px;
   font-weight: 700;
-  color: #7aa2f7;
+  color: var(--accent);
   letter-spacing: 1px;
 }
 
 #next-canvas {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 4px;
+}
+
+/* ---- Selector de skin ---- */
+.skin-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.skin-selector button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skin-selector button:hover {
+  border-color: var(--accent);
+}
+
+.skin-selector button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* En ventanas bajas el selector va en la esquina para no provocar scroll. */
+@media (max-height: 720px) and (min-width: 840px) {
+  .skin-selector {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ---- Ajustes por skin ---- */
+:root[data-skin="neon"] .title,
+:root[data-skin="neon"] .value,
+:root[data-skin="neon"] #overlay-title {
+  text-shadow: 0 0 10px currentColor;
+}
+
+:root[data-skin="neon"] #board,
+:root[data-skin="neon"] #next-canvas {
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+}
+
+:root[data-skin="pastel"] #board {
+  box-shadow: 0 8px 30px rgba(123, 94, 167, 0.2);
+}
+
+:root[data-skin="pastel"] #board,
+:root[data-skin="pastel"] #next-canvas {
+  border-radius: 10px;
+}
+
+:root[data-skin="pastel"] .skin-selector button,
+:root[data-skin="pastel"] #restart-btn {
+  border-radius: 999px;
+}
+
+:root[data-skin="pixel"] body {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+:root[data-skin="pixel"] #board,
+:root[data-skin="pixel"] #next-canvas,
+:root[data-skin="pixel"] .overlay,
+:root[data-skin="pixel"] .skin-selector button,
+:root[data-skin="pixel"] #restart-btn,
+:root[data-skin="pixel"] kbd {
+  border-radius: 0;
 }
 
 /* ---- Controles ---- */
@@ -90,20 +235,20 @@ body {
 
 .controls li {
   font-size: 12px;
-  color: #888;
+  color: var(--muted);
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 kbd {
-  background: #22223a;
-  border: 1px solid #3a3a5a;
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
   border-radius: 3px;
   padding: 1px 6px;
   font-size: 11px;
   font-family: inherit;
-  color: #aaa;
+  color: var(--kbd-text);
 }
 
 /* ---- Overlay ---- */
@@ -113,7 +258,7 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 10, 20, 0.75);
+  background: var(--overlay-bg);
   backdrop-filter: blur(4px);
   border-radius: 4px;
 }
@@ -134,19 +279,19 @@ kbd {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 4px;
-  color: #e57373;
+  color: var(--danger);
 }
 
 #overlay-score {
   font-family: 'Courier New', Courier, monospace;
   font-size: 14px;
-  color: #7aa2f7;
+  color: var(--accent);
 }
 
 #restart-btn {
   margin-top: 8px;
-  background: #7aa2f7;
-  color: #0f0f17;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   border-radius: 6px;
   padding: 10px 28px;
@@ -158,5 +303,5 @@ kbd {
 }
 
 #restart-btn:hover {
-  background: #9bbdff;
+  background: var(--accent-hover);
 }
